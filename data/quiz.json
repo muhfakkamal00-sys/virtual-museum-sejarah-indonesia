@@ -1,0 +1,59 @@
+{
+  "quiz": [
+    {
+      "id": 1,
+      "soal": "Siapa pembuat Keris Mpu Gandring?",
+      "pilihan": {
+        "A": "Ken Arok",
+        "B": "Mpu Gandring",
+        "C": "Gajah Mada",
+        "D": "Hayam Wuruk"
+      },
+      "jawaban": "B"
+    },
+    {
+      "id": 2,
+      "soal": "Prasasti Ciaruteun merupakan peninggalan kerajaan apa?",
+      "pilihan": {
+        "A": "Kerajaan Sriwijaya",
+        "B": "Kerajaan Tarumanagara",
+        "C": "Kerajaan Majapahit",
+        "D": "Kerajaan Mataram Kuno"
+      },
+      "jawaban": "B"
+    },
+    {
+      "id": 3,
+      "soal": "Kongres Pemuda II yang melahirkan Sumpah Pemuda terjadi pada tahun?",
+      "pilihan": {
+        "A": "1908",
+        "B": "1918",
+        "C": "1928",
+        "D": "1945"
+      },
+      "jawaban": "C"
+    },
+    {
+      "id": 4,
+      "soal": "Siapa yang menjahit Bendera Pusaka Merah Putih?",
+      "pilihan": {
+        "A": "Cut Nyak Dien",
+        "B": "Fatmawati Soekarno",
+        "C": "Dewi Sartika",
+        "D": "Raden Ajeng Kartini"
+      },
+      "jawaban": "B"
+    },
+    {
+      "id": 5,
+      "soal": "Rumah adat Tongkonan berasal dari daerah?",
+      "pilihan": {
+        "A": "Toraja, Sulawesi Selatan",
+        "B": "Minangkabau, Sumatera Barat",
+        "C": "Bali",
+        "D": "Papua"
+      },
+      "jawaban": "A"
+    }
+  ]
+}

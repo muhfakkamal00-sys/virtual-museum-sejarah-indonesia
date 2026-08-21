@@ -1,0 +1,205 @@
+{
+  "_catatan": "File ini sekarang mengikuti ARTIFACTS_DATA di js/museum.js sebagai satu-satunya sumber kebenaran (posisi, deskripsi, funfact, trivia sudah disamakan). Field 'gambar' dan 'audio' memakai penamaan berbasis id (assets/images/{id}.jpg, assets/audio/{id}.mp3) supaya cocok dengan preloadAndSpawn() di museum.js — cukup isi file dengan nama itu untuk mengaktifkan aset lokal / audio guide.",
+  "artifacts": [
+    {
+      "id": "artefak-01",
+      "nama": "Keris Mpu Gandring",
+      "tahun": "1222 M",
+      "asal": "Kerajaan Singasari, Jawa Timur",
+      "kategori": "Senjata Pusaka",
+      "ikon": "⚔️",
+      "warna": "#7C3AED",
+      "ruangan": "Ruang Kerajaan Nusantara",
+      "posisi": { "x": -8, "z": 2 },
+      "gambar": "assets/images/artefak-01.jpg",
+      "audio": "assets/audio/artefak-01.mp3",
+      "deskripsi": "Keris Mpu Gandring adalah senjata pusaka legendaris dari Kerajaan Singasari. Dibuat oleh Mpu Gandring atas permintaan Ken Arok, namun sebelum selesai Ken Arok membunuh sang empu dan mencuri kerisnya. Kutukan empu menyebabkan keris ini terus meminta korban dari tiap pemiliknya.",
+      "funfact": "Keris ini konon membunuh 7 orang berturut-turut — termasuk Ken Arok sendiri!",
+      "trivia": {
+        "soal": "Ken Arok mendirikan kerajaan apa setelah menggunakan Keris Mpu Gandring?",
+        "opsi": ["Majapahit", "Singasari", "Sriwijaya", "Demak"],
+        "jawaban": 1
+      }
+    },
+    {
+      "id": "artefak-02",
+      "nama": "Prasasti Ciaruteun",
+      "tahun": "Abad ke-5 M",
+      "asal": "Bogor, Jawa Barat",
+      "kategori": "Prasasti",
+      "ikon": "📜",
+      "warna": "#92400E",
+      "ruangan": "Ruang Kerajaan Nusantara",
+      "posisi": { "x": 8, "z": 2 },
+      "gambar": "assets/images/artefak-02.jpg",
+      "audio": "assets/audio/artefak-02.mp3",
+      "deskripsi": "Prasasti Ciaruteun ditemukan di tepi Sungai Ciaruteun, Bogor. Ditulis dalam aksara Pallawa dan bahasa Sanskerta, memuji Raja Purnawarman dari Kerajaan Tarumanagara. Terdapat ukiran tapak kaki gajah yang dipercaya sebagai kendaraan sang raja.",
+      "funfact": "Prasasti ini memiliki ukiran tapak kaki gajah Raja Purnawarman yang disamakan dengan kaki Dewa Wisnu!",
+      "trivia": {
+        "soal": "Kerajaan mana yang meninggalkan Prasasti Ciaruteun?",
+        "opsi": ["Majapahit", "Sriwijaya", "Tarumanagara", "Mataram"],
+        "jawaban": 2
+      }
+    },
+    {
+      "id": "artefak-03",
+      "nama": "Candi Borobudur",
+      "tahun": "Abad ke-8 M",
+      "asal": "Magelang, Jawa Tengah",
+      "kategori": "Bangunan Bersejarah",
+      "ikon": "🏯",
+      "warna": "#2563EB",
+      "ruangan": "Ruang Kerajaan Nusantara",
+      "posisi": { "x": -18, "z": -12 },
+      "gambar": "assets/images/artefak-03.jpg",
+      "audio": "assets/audio/artefak-03.mp3",
+      "deskripsi": "Borobudur adalah candi Buddha terbesar di dunia, dibangun Dinasti Syailendra sekitar tahun 800 M. Memiliki 2.672 panel relief dan 504 arca Buddha. Sempat terlupakan berabad-abad, ditemukan kembali oleh Thomas Stamford Raffles tahun 1814.",
+      "funfact": "Panel relief Borobudur jika disusun berurutan membentang sejauh 6 kilometer!",
+      "trivia": {
+        "soal": "Siapa yang menemukan kembali Candi Borobudur pada tahun 1814?",
+        "opsi": ["Daendels", "Herman Muntasir", "Thomas Raffles", "Jan Pieterszoon"],
+        "jawaban": 2
+      }
+    },
+    {
+      "id": "artefak-04",
+      "nama": "Candi Prambanan",
+      "tahun": "Abad ke-9 M",
+      "asal": "Yogyakarta",
+      "kategori": "Bangunan Bersejarah",
+      "ikon": "🛕",
+      "warna": "#1D4ED8",
+      "ruangan": "Ruang Kerajaan Nusantara",
+      "posisi": { "x": -10, "z": -20 },
+      "gambar": "assets/images/artefak-04.jpg",
+      "audio": "assets/audio/artefak-04.mp3",
+      "deskripsi": "Candi Prambanan adalah kompleks candi Hindu terbesar di Indonesia. Dipersembahkan untuk Trimurti: Brahma, Wisnu, dan Siwa. Terdiri dari 240 candi dengan tiga candi utama setinggi 47 meter. Menurut legenda, dibangun dalam semalam oleh Bandung Bondowoso.",
+      "funfact": "Menurut legenda, Candi Prambanan dibangun dalam SATU MALAM oleh Bandung Bondowoso untuk melamar Roro Jonggrang!",
+      "trivia": {
+        "soal": "Candi Prambanan dipersembahkan untuk tiga dewa yang disebut?",
+        "opsi": ["Trimurti", "Trisula", "Trikaya", "Tripitaka"],
+        "jawaban": 0
+      }
+    },
+    {
+      "id": "artefak-05",
+      "nama": "Naskah Sumpah Pemuda",
+      "tahun": "28 Oktober 1928",
+      "asal": "Batavia (Jakarta)",
+      "kategori": "Dokumen Sejarah",
+      "ikon": "📋",
+      "warna": "#0EA5E9",
+      "ruangan": "Lobby",
+      "posisi": { "x": -4, "z": 8 },
+      "gambar": "assets/images/artefak-05.jpg",
+      "audio": "assets/audio/artefak-05.mp3",
+      "deskripsi": "Sumpah Pemuda lahir dari Kongres Pemuda II yang dihadiri pemuda dari berbagai daerah. Tiga ikrar: satu nusa, satu bangsa, satu bahasa Indonesia. Momen ini juga menjadi pertama kalinya lagu Indonesia Raya dikumandangkan oleh W.R. Supratman.",
+      "funfact": "Lagu Indonesia Raya pertama kali dimainkan W.R. Supratman dengan biola di Kongres Pemuda II ini!",
+      "trivia": {
+        "soal": "Siapa pencipta lagu Indonesia Raya yang pertama dikumandangkan saat Sumpah Pemuda?",
+        "opsi": ["Ismail Marzuki", "W.R. Supratman", "Kusbini", "C. Simanjuntak"],
+        "jawaban": 1
+      }
+    },
+    {
+      "id": "artefak-06",
+      "nama": "Teks Proklamasi",
+      "tahun": "17 Agustus 1945",
+      "asal": "Jakarta",
+      "kategori": "Dokumen Sejarah",
+      "ikon": "📄",
+      "warna": "#0F766E",
+      "ruangan": "Lobby",
+      "posisi": { "x": 4, "z": 8 },
+      "gambar": "assets/images/artefak-06.jpg",
+      "audio": "assets/audio/artefak-06.mp3",
+      "deskripsi": "Teks Proklamasi merupakan pernyataan resmi kemerdekaan Indonesia. Naskah aslinya ditulis tangan Soekarno pada dini hari 17 Agustus 1945 di rumah Laksamana Maeda. Diketik ulang Sayuti Melik lalu dibacakan pukul 10.00 WIB di Jl. Pegangsaan Timur 56.",
+      "funfact": "Naskah asli tulisan tangan Soekarno sempat dibuang ke tempat sampah, diselamatkan oleh wartawan BM Diah!",
+      "trivia": {
+        "soal": "Di rumah siapa teks Proklamasi dirumuskan sebelum 17 Agustus 1945?",
+        "opsi": ["Soekarno", "Mohammad Hatta", "Laksamana Maeda", "Ahmad Soebardjo"],
+        "jawaban": 2
+      }
+    },
+    {
+      "id": "artefak-07",
+      "nama": "Bendera Pusaka",
+      "tahun": "17 Agustus 1945",
+      "asal": "Jakarta",
+      "kategori": "Benda Bersejarah",
+      "ikon": "🚩",
+      "warna": "#DC2626",
+      "ruangan": "Ruang Kemerdekaan Indonesia",
+      "posisi": { "x": 18, "z": -12 },
+      "gambar": "assets/images/artefak-07.jpg",
+      "audio": "assets/audio/artefak-07.mp3",
+      "deskripsi": "Bendera Pusaka Merah Putih dijahit oleh Fatmawati, istri Soekarno, dari kain wool. Dikibarkan pertama kali oleh Latief Hendraningrat dan S. Suhud saat Proklamasi. Bendera asli kini disimpan di Istana Merdeka karena sudah sangat rapuh.",
+      "funfact": "Bendera Pusaka asli tidak lagi dikibarkan sejak 1969 karena terlalu rapuh. Yang dikibarkan sekarang adalah replika!",
+      "trivia": {
+        "soal": "Siapa yang menjahit Bendera Pusaka Merah Putih?",
+        "opsi": ["Cut Nyak Dien", "Fatmawati", "Kartini", "Dewi Sartika"],
+        "jawaban": 1
+      }
+    },
+    {
+      "id": "artefak-08",
+      "nama": "Batik Indonesia",
+      "tahun": "Warisan turun-temurun",
+      "asal": "Jawa (Yogyakarta, Solo, Pekalongan)",
+      "kategori": "Warisan Budaya",
+      "ikon": "🎨",
+      "warna": "#16A34A",
+      "ruangan": "Ruang Budaya Tradisional",
+      "posisi": { "x": -12, "z": 25 },
+      "gambar": "assets/images/artefak-08.jpg",
+      "audio": "assets/audio/artefak-08.mp3",
+      "deskripsi": "Batik dibuat dengan teknik perintang warna menggunakan malam (lilin panas). Indonesia memiliki lebih dari 5.000 motif batik dengan makna filosofis berbeda. Batik Parang = kekuatan, Kawung = kesucian, Mega Mendung = kesabaran.",
+      "funfact": "Indonesia punya lebih dari 5.000 motif batik yang tercatat! UNESCO mengakuinya sebagai Warisan Dunia tahun 2009.",
+      "trivia": {
+        "soal": "Motif batik apa yang berasal dari Cirebon dan bermakna kesabaran?",
+        "opsi": ["Parang", "Kawung", "Mega Mendung", "Truntum"],
+        "jawaban": 2
+      }
+    },
+    {
+      "id": "artefak-09",
+      "nama": "Wayang Kulit",
+      "tahun": "Warisan turun-temurun",
+      "asal": "Jawa",
+      "kategori": "Warisan Budaya",
+      "ikon": "🎭",
+      "warna": "#B45309",
+      "ruangan": "Ruang Budaya Tradisional",
+      "posisi": { "x": 0, "z": 28 },
+      "gambar": "assets/images/artefak-09.jpg",
+      "audio": "assets/audio/artefak-09.mp3",
+      "deskripsi": "Wayang kulit dimainkan dalang dengan iringan gamelan. Satu pertunjukan wayang semalam suntuk bisa berlangsung 6–9 jam! Dalang harus menguasai ratusan karakter, suara, dan cerita. Diakui UNESCO sebagai Warisan Budaya Dunia tahun 2003.",
+      "funfact": "Seorang dalang harus menghafal lebih dari 200 karakter dengan suara dan kepribadian berbeda!",
+      "trivia": {
+        "soal": "Tahun berapa UNESCO mengakui Wayang sebagai Warisan Budaya Dunia?",
+        "opsi": ["1999", "2003", "2009", "2015"],
+        "jawaban": 1
+      }
+    },
+    {
+      "id": "artefak-10",
+      "nama": "Rumah Tongkonan",
+      "tahun": "Warisan turun-temurun",
+      "asal": "Toraja, Sulawesi Selatan",
+      "kategori": "Arsitektur Tradisional",
+      "ikon": "🏠",
+      "warna": "#D97706",
+      "ruangan": "Ruang Budaya Tradisional",
+      "posisi": { "x": 12, "z": 25 },
+      "gambar": "assets/images/artefak-10.jpg",
+      "audio": "assets/audio/artefak-10.mp3",
+      "deskripsi": "Tongkonan adalah rumah adat Toraja dengan atap melengkung dramatis menyerupai perahu. Nenek moyang Toraja dipercaya datang dari utara menggunakan perahu. Tongkonan hanya boleh dibangun keluarga bangsawan dan prosesnya melibatkan seluruh komunitas.",
+      "funfact": "Upacara pemakaman di Toraja bisa menyembelih ratusan kerbau! Semakin banyak kerbau, semakin tinggi status sosialnya.",
+      "trivia": {
+        "soal": "Apa yang dilambangkan atap Tongkonan yang menyerupai perahu?",
+        "opsi": ["Kekayaan keluarga", "Asal-usul dari laut", "Hubungan dengan alam", "Perlindungan dewa"],
+        "jawaban": 1
+      }
+    }
+  ]
+}

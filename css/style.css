@@ -1,0 +1,663 @@
+/* =========================================================
+   VIRTUAL MUSEUM SEJARAH INDONESIA - STYLESHEET
+   ========================================================= */
+
+:root {
+  --primary: #0F172A;
+  --secondary: #1E293B;
+  --accent: #2563EB;
+  --background: #F8FAFC;
+  --text-light: #F8FAFC;
+  --text-dark: #0F172A;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background);
+  color: var(--text-dark);
+}
+
+/* =========================================================
+   LANDING PAGE
+   ========================================================= */
+
+.landing-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 60%, var(--accent) 100%);
+}
+
+.landing-bg-anim {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.landing-bg-anim span {
+  position: absolute;
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  bottom: -150px;
+  border-radius: 50%;
+  animation: floatUp 18s linear infinite;
+}
+
+.landing-bg-anim span:nth-child(1) { left: 10%; width: 60px; height: 60px; animation-duration: 22s; }
+.landing-bg-anim span:nth-child(2) { left: 25%; width: 30px; height: 30px; animation-duration: 14s; animation-delay: 2s; }
+.landing-bg-anim span:nth-child(3) { left: 40%; width: 80px; height: 80px; animation-duration: 26s; animation-delay: 4s; }
+.landing-bg-anim span:nth-child(4) { left: 55%; width: 40px; height: 40px; animation-duration: 18s; animation-delay: 1s; }
+.landing-bg-anim span:nth-child(5) { left: 70%; width: 100px; height: 100px; animation-duration: 30s; animation-delay: 6s; }
+.landing-bg-anim span:nth-child(6) { left: 85%; width: 50px; height: 50px; animation-duration: 20s; animation-delay: 3s; }
+.landing-bg-anim span:nth-child(7) { left: 5%; width: 35px; height: 35px; animation-duration: 16s; animation-delay: 5s; }
+.landing-bg-anim span:nth-child(8) { left: 90%; width: 25px; height: 25px; animation-duration: 12s; animation-delay: 7s; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.5; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.landing-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: var(--text-light);
+  padding: 2rem;
+  max-width: 700px;
+}
+
+.landing-logo {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  box-shadow: 0 0 40px rgba(37, 99, 235, 0.6);
+}
+
+.landing-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+}
+
+.landing-subtitle {
+  font-size: 1.05rem;
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+  opacity: 0.85;
+}
+
+.landing-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.btn-museum {
+  display: inline-block;
+  width: 280px;
+  padding: 0.85rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-primary-museum {
+  background-color: var(--accent);
+  color: var(--text-light);
+}
+
+.btn-primary-museum:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+}
+
+.btn-outline-museum {
+  background-color: transparent;
+  color: var(--text-light);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.btn-outline-museum:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   MODALS (Petunjuk, Tentang, Artefak)
+   ========================================================= */
+
+.custom-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.25s ease;
+}
+
+.custom-modal-overlay.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.custom-modal-box {
+  background: var(--background);
+  color: var(--text-dark);
+  border-radius: 14px;
+  max-width: 520px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 1.75rem;
+  position: relative;
+  animation: scaleIn 0.25s ease;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.custom-modal-box h2 {
+  color: var(--primary);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.custom-modal-box img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  max-height: 220px;
+  object-fit: cover;
+  background: var(--secondary);
+}
+
+.custom-modal-box .modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.custom-modal-box .modal-meta span {
+  background: var(--secondary);
+  color: var(--text-light);
+  font-size: 0.78rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+}
+
+.custom-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.custom-modal-close:hover {
+  background: var(--accent);
+}
+
+.modal-footer-btn {
+  margin-top: 1rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-footer-btn:hover {
+  background: #1d4ed8;
+}
+
+/* =========================================================
+   MUSEUM SCENE OVERLAY UI
+   ========================================================= */
+
+#museum-ui-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 500;
+  font-family: 'Poppins', sans-serif;
+}
+
+#museum-ui-layer * {
+  pointer-events: auto;
+}
+
+#control-hint {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  background: rgba(15, 23, 42, 0.75);
+  color: #fff;
+  padding: 0.75rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  max-width: 260px;
+  line-height: 1.5;
+}
+
+#control-hint b { color: #93c5fd; }
+
+#room-label {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  background: rgba(37, 99, 235, 0.9);
+  color: #fff;
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+/* MINIMAP */
+
+#minimap-container {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 180px;
+  height: 180px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#minimap-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#minimap-label {
+  position: absolute;
+  top: -1.6rem;
+  right: 0;
+  color: #fff;
+  font-size: 0.75rem;
+  background: rgba(15,23,42,0.85);
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px 6px 0 0;
+}
+
+/* QUIZ BUTTON */
+
+#quiz-trigger-wrapper {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  display: none;
+}
+
+#quiz-trigger-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.4rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(37,99,235,0.5);
+  animation: pulseBtn 2s infinite;
+}
+
+@keyframes pulseBtn {
+  0%, 100% { box-shadow: 0 4px 15px rgba(37,99,235,0.5); }
+  50% { box-shadow: 0 4px 25px rgba(37,99,235,0.9); }
+}
+
+/* PROGRESS TRACKER */
+
+#progress-tracker {
+  position: absolute;
+  top: 4.5rem;
+  left: 1.25rem;
+  background: rgba(15, 23, 42, 0.75);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+/* LOADING SCREEN */
+
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  font-family: 'Poppins', sans-serif;
+}
+
+#loading-screen .spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255,255,255,0.2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================================
+   QUIZ PAGE
+   ========================================================= */
+
+.quiz-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.quiz-card {
+  background: var(--background);
+  border-radius: 16px;
+  max-width: 600px;
+  width: 100%;
+  padding: 2rem;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+}
+
+.quiz-card h1 {
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.quiz-progress-bar-track {
+  background: #e2e8f0;
+  border-radius: 10px;
+  height: 8px;
+  margin: 1rem 0 1.5rem;
+  overflow: hidden;
+}
+
+.quiz-progress-bar-fill {
+  background: var(--accent);
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.quiz-question {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 1.25rem;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.65rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.quiz-option:hover {
+  border-color: var(--accent);
+  background: #eff6ff;
+}
+
+.quiz-option.selected {
+  border-color: var(--accent);
+  background: #dbeafe;
+  font-weight: 600;
+}
+
+.quiz-option.correct {
+  border-color: #16a34a;
+  background: #dcfce7;
+}
+
+.quiz-option.wrong {
+  border-color: #dc2626;
+  background: #fee2e2;
+}
+
+.quiz-nav-btns {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+}
+
+/* DASHBOARD RESULT */
+
+.result-box {
+  text-align: center;
+}
+
+.result-score {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 1rem 0 0.25rem;
+}
+
+.result-category {
+  display: inline-block;
+  padding: 0.35rem 1.2rem;
+  border-radius: 20px;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.cat-kurang { background: #fee2e2; color: #b91c1c; }
+.cat-cukup { background: #fef9c3; color: #a16207; }
+.cat-baik { background: #dbeafe; color: #1d4ed8; }
+.cat-sangatbaik { background: #dcfce7; color: #15803d; }
+
+.result-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.result-stat-item {
+  background: #f1f5f9;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+
+.result-stat-item .label {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.result-stat-item .value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* CERTIFICATE */
+
+.certificate-box {
+  border: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: #fff;
+  position: relative;
+}
+
+.certificate-box::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed var(--accent);
+  border-radius: 8px;
+}
+
+.certificate-box h3 {
+  color: var(--primary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.certificate-box .cert-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0.5rem 0;
+}
+
+.certificate-box .cert-detail {
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+  .landing-title { font-size: 1.7rem; }
+  .btn-museum { width: 100%; max-width: 280px; }
+  #minimap-container { width: 110px; height: 110px; }
+  .result-stats { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   FIX: MUSEUM SCENE FULLSCREEN
+   ========================================================= */
+
+body.in-museum {
+  overflow: hidden !important;
+  width: 100vw; height: 100vh;
+}
+
+/* Container museum harus menutupi seluruh viewport */
+#museum-scene-container {
+  position: fixed !important;
+  top: 0 !important; left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 100;
+  background: #0F172A;
+}
+
+/* Paksa a-scene dan canvas-nya fullscreen */
+#museum-scene-container > a-scene,
+#museum-aframe-scene,
+#museum-aframe-scene canvas {
+  position: fixed !important;
+  top: 0 !important; left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 101 !important;
+}
+
+/* UI Overlay di atas scene */
+#museum-ui-layer,
+#game-hud {
+  position: fixed !important;
+  top: 0 !important; left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none;
+  z-index: 500 !important;
+}
+
+#museum-ui-layer > *,
+#game-hud > * {
+  pointer-events: auto;
+}
+
+/* === MINIMAP: ukuran fix, tidak boleh melebar === */
+#minimap-container {
+  width: 160px !important;
+  height: 160px !important;
+  max-width: 160px !important;
+  max-height: 160px !important;
+  background: rgba(15,23,42,0.9);
+  border: 2px solid #2563EB;
+  border-radius: 10px;
+  overflow: hidden;
+  display: block;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#minimap-canvas {
+  width: 160px !important;
+  height: 160px !important;
+  max-width: 160px !important;
+  max-height: 160px !important;
+  display: block;
+  position: relative;
+}
